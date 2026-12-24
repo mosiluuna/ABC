@@ -1,0 +1,108 @@
+{% extends 'master.html' %}
+{% block title %}Checkout | ABC{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-bold mb-4 text-white">Checkout</h2>
+
+    <form method="POST" action="{% url 'checkout' %}">
+        {% csrf_token %}
+        <div class="row g-4">
+
+            <!-- Shipping Details -->
+            <div class="col-lg-7">
+                <div class="card shadow-sm border-0 p-4" style="background-color:black;">
+                    <h5 class="fw-bold mb-3 text-black">Shipping Address</h5>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-white" >Full Name</label>
+                            <input type="text" name="full_name" class="form-control custom-input"
+                                   value="{{ request.user.get_full_name|default:request.user.username }}" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label text-white">Email</label>
+                            <input type="email" name="email" class="form-control custom-input"
+                                   value="{{ request.user.email }}" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label text-white">Phone Number</label>
+                            <input type="tel" name="phone" class="form-control custom-input " placeholder="10-digit mobile number" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label text-white">Pincode</label>
+                            <input type="text" name="pincode" class="form-control custom-input" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label text-white">Full Address</label>
+                            <textarea name="address" rows="3" class="form-control custom-input" placeholder="House name, Street, Landmark" required></textarea>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label text-white">City</label>
+                            <input type="text" name="city" class="form-control custom-input" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label text-white">State</label>
+                            <input type="text" name="state" class="form-control custom-input" value="Kerala" required>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h5 class="fw-bold mb-3 text-white">Payment Method</h5>
+                    <div class="form-check mb-2 text-white">
+                        <input class="form-check-input" type="radio" name="payment_method" id="cod" value="COD" checked>
+                        <label class="form-check-label" for="cod">Cash on Delivery (COD)</label>
+                    </div>
+                    <div class="form-check mb-2 text-white">
+                        <input class="form-check-input" type="radio" name="payment_method" id="upi" value="UPI">
+                        <label class="form-check-label" for="upi">UPI / Google Pay / PhonePe</label>
+                    </div>
+                    <div class="form-check text-white">
+                        <input class="form-check-input" type="radio" name="payment_method" id="card" value="CARD">
+                        <label class="form-check-label" for="card">Credit / Debit Card</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-5">
+                <div class="card shadow-sm border-0 p-4" style="background-color:black;">
+                    <h5 class="fw-bold mb-3 text-white">Order Summary</h5>
+
+                    {% for item in cart_items %}
+                        <div class="d-flex justify-content-between align-items-center mb-2 text-white">
+                            <div>
+                                <span class="fw-semibold text-white">{{ item.product.name }}</span>
+                                <small class=" d-block text-white">Qty: {{ item.quantity }}</small>
+                            </div>
+                            <span>₹{% widthratio item.product.price 1 item.quantity %}</span>
+                        </div>
+                    {% endfor %}
+
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2 text-white">
+                        <span>Shipping</span>
+                        <span class="text-success fw-semibold">Free</span>
+                    </div>
+                    <div class="d-flex justify-content-between fw-bold fs-5 mb-4 text-white">
+                        <span>Total</span>
+                        <span>₹{{ total }}</span>
+                    </div>
+
+                    <button type="submit" class="btn w-100 text-white fw-bold py-2" style="background-color:#c026d3;">
+                        Place Order
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>
+{% endblock %}

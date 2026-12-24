@@ -1,0 +1,73 @@
+{% extends 'master.html' %}
+{% block title %}
+Registration page
+{% endblock %}
+
+{% block content %}
+
+<section class="py-5 text-white d-flex align-items-center" style="background-color:#030712; min-height:85vh; font-family:inter, sans-serif;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+
+                <div class="p-4 p-md-5 rounded-4 shadow-lg" style="background-color:#0d1322; border:1px solid rgba(255,255,255,0.08);">
+
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold mb-1">Create an account</h2>
+                        <p class="text-secondary small">Join ABC Store to start shopping</p>
+                    </div>
+
+                    <!-- error/success mesage !-->
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-danger py-2 small rounded text-center">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST" action="">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label small text-white fw-semibold">username</label>
+                            <input type="text" name="username" class="form-control custom-input" placeholder="Choose a username" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small text-white fw-semibold">Email-Address</label>
+                            <input type="email" name="email" class="form-control custom-input" placeholder="You@example.com" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small text-white fw-semibold">Password</label>
+                            <input type="password" name="password" class="form-control custom-input" placeholder="Create a password" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small text-white fw-semibold">Confirm Password</label>
+                            <input type="password" name="confirm_password" class="form-control custom-input" placeholder="Repeat your password">
+                        </div>
+
+                        <button type="submit" class="btn w-100 py-3 fw-bold text-white rounded-3 custom-submit-btn" style="background-color:#c026d3;">
+                            Sign up
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="text-secondary small mb-0">
+                            Already have an account
+                            <a href="{% url 'login' %}" class="fw-semibold text-decoration-none" style="color:#c026d3;">
+                                Login here
+                            </a>
+                        </p>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

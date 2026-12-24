@@ -1,0 +1,70 @@
+
+{% extends 'master.html' %}
+{% block title %}
+Login page
+{% endblock %}
+
+{% block content %}
+
+<section class="py-5 text-white d-flex align-items-center" style="background-color:#030712; min-height:85vh; font-family:inter, sans-serif;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+
+                <div class="p-4 p-md-5 rounded-4 shadow-lg" style="background-color:#0d1322; border:1px solid rgba(255,255,255,0.08);">
+
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold mb-1">Join ABC Store to start shopping</h2>
+                        <p class="text-secondary small">Join ABC Store to start shopping</p>
+                    </div>
+
+                    <!-- error/success mesage !-->
+
+                    {% if messages %}
+                        <div class="container mt-3">
+                            {% for message in messages %}
+                            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <form method="POST" action="">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label small text-white fw-semibold">username</label>
+                            <input type="text" name="username" class="form-control custom-input" placeholder="enter your username" required>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label small text-white fw-semibold">Password</label>
+                            <input type="password" name="password" class="form-control custom-input" placeholder="Enter your password" required>
+                        </div>
+
+
+                        <button type="submit" class="btn w-100 py-3 fw-bold text-white rounded-3 custom-submit-btn" style="background-color:#c026d3;">
+                            login
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="text-secondary small mb-0">
+                            Don't have an account?
+                            <a href="{% url 'register' %}" class="fw-semibold text-decoration-none" style="color:#c026d3;">
+                                register here
+                            </a>
+                        </p>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

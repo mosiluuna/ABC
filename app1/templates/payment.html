@@ -1,0 +1,29 @@
+{% extends 'master.html' %}
+{% load static %}
+{% block title %}Scan & Pay | ABC{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-white">
+    <div class="card border-0 shadow-lg p-4 p-md-5 mx-auto text-center text-white" style="max-width: 480px; background-color:#0d1322;">
+        <h4 class="fw-bold mb-1 text-white">Scan QR to Pay</h4>
+        <p class="text-white-50 mb-4">Order #{{ order.id }}</p>
+
+        <div class="p-3 rounded-3 border border-secondary mb-4" style="background-color:#121b30;">
+            <div class="small text-white-50">Amount Payable</div>
+            <div class="fs-2 fw-bold mb-3" style="color:#c026d3;">₹{{ order.total_amount }}</div>
+
+            <img src="{% static 'qrcode.jpg' %}" alt="Payment QR Scanner"
+                 style="width:190px; height:190px; object-fit:contain; background:#fff; padding:10px; border-radius:12px;">
+
+            <div class="small text-white-50 mt-3">Scan using any QR / UPI Scanner App</div>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn w-100 text-white fw-bold py-2" style="background-color:#c026d3;">
+                I Have Completed Payment
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+              {% extends 'master.html' %}
+{% block title %}Track Order #{{ order.id }} | ABC{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-white">
+    <div class="card border-0 shadow-lg p-4 p-md-5 mx-auto text-white" style="max-width: 720px; background-color:#0d1322;">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h4 class="fw-bold mb-1 text-white">Track Order <span style="color:#c026d3;">#{{ order.id }}</span></h4>
+                <p class="small text-white-50 mb-0">Placed on {{ order.created_at|date:"d M Y, h:i A" }}</p>
+            </div>
+            <span class="badge px-3 py-2 {% if order.status == 'Cancelled' %}bg-danger{% elif order.status == 'Delivered' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                {{ order.status }}
+            </span>
+        </div>
+
+        <hr class="border-secondary my-3">
+
+        {% if order.status == 'Cancelled' %}
+            <div class="alert alert-danger border-0 my-3">
+                <i class="bi bi-x-circle-fill me-2"></i>
+                This order has been <strong>Cancelled</strong>.
+            </div>
+        {% else %}
+            <div class="row text-center g-3 my-3">
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded-3 border {% if order.status in 'Confirmed,Packed,Shipped,Delivered' %}border-success bg-success bg-opacity-10 text-success{% else %}border-secondary text-white-50{% endif %}">
+                        <i class="bi bi-check-circle-fill fs-4 d-block mb-1"></i>
+                        <div class="small fw-bold">1. Confirmed</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded-3 border {% if order.status in 'Packed,Shipped,Delivered' %}border-success bg-success bg-opacity-10 text-success{% else %}border-secondary text-white-50{% endif %}">
+                        <i class="bi bi-box-seam-fill fs-4 d-block mb-1"></i>
+                        <div class="small fw-bold">2. Packed</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded-3 border {% if order.status in 'Shipped,Delivered' %}border-success bg-success bg-opacity-10 text-success{% else %}border-secondary text-white-50{% endif %}">
+                        <i class="bi bi-truck fs-4 d-block mb-1"></i>
+                        <div class="small fw-bold">3. Shipped</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded-3 border {% if order.status == 'Delivered' %}border-success bg-success bg-opacity-10 text-success{% else %}border-secondary text-white-50{% endif %}">
+                        <i class="bi bi-house-check-fill fs-4 d-block mb-1"></i>
+                        <div class="small fw-bold">4. Delivered</div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="p-3 rounded-3 border border-secondary mt-3" style="background-color:#121b30;">
+            <div class="small text-white-50 mb-1">
+                <strong class="text-white">Payment:</strong> {{ order.get_payment_method_display }}
+                <span class="badge {% if order.payment_status|lower == 'paid' %}bg-success{% else %}bg-warning text-dark{% endif %} ms-1">
+                    {{ order.payment_status|title }}
+                </span>
+                {% if order.transaction_id %} · <strong class="text-white">Txn:</strong> {{ order.transaction_id }}{% endif %}
+            </div>
+            <div class="small text-white-50">
+                <strong class="text-white">Delivery Address:</strong>
+                {{ order.full_name }}, {{ order.address }}, {{ order.city }}, {{ order.state }} - {{ order.pincode }} ({{ order.phone }})
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <h6 class="fw-bold text-white mb-2">Items in this Order</h6>
+            {% for item in order.items.all %}
+                <div class="d-flex justify-content-between small py-2 border-bottom border-secondary">
+                    <span>{{ item.product.title }} <span class="text-white-50">× {{ item.quantity }}</span></span>
+                    <span class="fw-semibold">₹{{ item.sub_total }}</span>
+                </div>
+            {% endfor %}
+            <div class="d-flex justify-content-between fw-bold mt-2">
+                <span>Total</span>
+                <span style="color:#c026d3;">₹{{ order.total_amount }}</span>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4 pt-2">
+            <a href="{% url 'my_orders' %}" class="btn btn-outline-light px-4">Back to My Orders</a>
+            <a href="{% url 'shop' %}" class="btn text-white fw-bold px-4" style="background-color:#c026d3;">Continue Shopping</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

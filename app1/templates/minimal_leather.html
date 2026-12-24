@@ -1,0 +1,534 @@
+{% extends 'master.html' %}
+{% load static %}
+
+{% block title %}{{ product.title }} - Details{% endblock %}
+
+{% block content %}
+<!--  -->
+
+
+    <!-- Breadcrumb -->
+    <div class="w-100 py-3" style="background-color: black; border-bottom: 1px solid rgba(255,255,255,0.08);">
+        <div class="container text-start">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0 align-items-center">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'index' %}" class="text-secondary text-decoration-none">Home</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'shop' %}" class="text-secondary text-decoration-none">
+                            All Products
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active text-white fw-medium small" aria-current="page">
+                        {{ product.title }}
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- -->
+    <div class="container py-5">
+        <div class="row g-5 align-items-center">
+
+            <!-- left side image -->
+            <div class="col-lg-6">
+                <div class="position-relative" style="border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); background-color: #111827;">
+                    {% if product.old_price %}
+                        <!-- discount badge -->
+                        <span class="position-absolute top-0 start-0 m-4 badge bg-danger rounded-pill px-3 py-2 fw-bold" style="font-size: 0.85rem; z-index: 10; background-color: #ff3344 !important;">
+                            -{{ product.discount_percentage }}% OFF
+                        </span>
+                    {% endif %}
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.title }}" class="img-fluid w-100" style="object-fit: cover; height: 850px; display: block;">
+                    {% else %}
+                        <div class="d-flex align-items-center justify-content-center text-secondary" style="height: 550px;">
+                            <span>No Image Available</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- small image !-->
+                <div class="d-flex gap-2 mt-3 text-start">
+                    {% if product.image %}
+                    <div class="thumbnail-box active" onclick="changeImage('{{ product.image.url }}', this )"
+                         style="width:80px; height:80px; border-radius:12px; overflow:hidden; cursor:pointer; border:2px solid #c026d3;">
+                        <img src="{{ product.image.url }}" class="w-100 h-100"
+                             style="object-fit:cover;">
+                    </div>
+                    {% endif %}
+
+
+                    {% if product.hover_image %}
+                    <div class="thumbnail-box active" onclick="changeImage('{{ product.hover_image.url }}', this )"
+                         style="width:80px; height:80px; border-radius:12px; overflow:hidden; cursor:pointer; border:2px solid rgba(255,255,255,0.1);">
+                        <img src="{{ product.hover_image.url }}" class="w-100 h-100"
+                             style="object-fit:cover;">
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- right side -->
+            <div class="col-lg-6 text-start text-white">
+
+                {% if product.is_bestseller %}
+                    <!-- best seller -->
+                    <span class="badge rounded-pill px-3 py-2 fw-bold mb-3" style="background-color: rgba(251, 146, 60, 0.15); color: #fb923c; font-size: 0.75rem;">
+                        Bestseller
+                    </span>
+                {% endif %}
+
+                {% if product.is_new %}
+                    <!-- best seller -->
+                    <span class="badge rounded-pill px-3 py-2 fw-bold mb-3" style="background-color: rgba(6,30,26,1); color:rgba(5,223,114,1); font-size: 0.75rem;">
+                        New Arrival
+                    </span>
+                {% endif %}
+
+                <!-- dyanamic product -->
+                <h1 class="fw-bold mb-2" style="font-size: 2.8rem; letter-spacing: -0.5px; font-family: 'Inter', sans-serif;">{{ product.title }}</h1>
+
+                <!-- rating -->
+                <div class="d-flex align-items-center gap-2 mb-4">
+                    <span style="color: #fbbf24; font-size: 0.95rem;">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </span>
+                    <span class="fw-semibold ms-1" style="color: #94a3b8; font-size: 0.9rem;">{{ product.rating }} (124 reviews)</span>
+                </div>
+
+                <!-- price-->
+                <div class="d-flex align-items-baseline gap-3 mb-4">
+                    <span style="font-size: 2.2rem; font-weight: 800; color: #ffffff;">₹{{ product.price }}</span>
+                    {% if product.old_price %}
+                        <span class="text-decoration-line-through" style="color: #64748b; font-size: 1.3rem;">₹{{ product.old_price }}</span>
+                        <span class="badge bg-danger rounded-pill px-3 py-1 fw-bold" style="font-size: 0.75rem; background-color: rgba(239, 68, 68, 0.15) !important; color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2);">
+                            Save ₹{{ product.save_amount }}
+                        </span>
+                    {% endif %}
+                </div>
+
+                <!-- description-->
+                <p class="mb-4 lh-lg" style="color: #94a3b8; font-size: 0.95rem;">
+                    Premium curated collection item. Crafted with high quality materials for long-lasting durability, exceptional comfort, and a timeless silhouette designed for the modern lifestyle.
+                </p>
+
+                <!-- color -->
+                <div class="mb-4">
+                    <span class="d-block text-secondary small fw-bold text-uppercase mb-2" style="letter-spacing: 0.5px;">Color</span>
+                    <div class="d-flex gap-2">
+                        <button class="btn d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill active" style="background-color: transparent; border: 1px solid #c026d3; color: white; font-size: 0.85rem;">
+                            <span class="rounded-circle" style="width: 12px; height: 12px; background-color: #000000; border: 1px solid rgba(255,255,255,0.2);"></span>
+                            Black
+                        </button>
+                        <button class="btn d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill" style="background-color: transparent; border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.85rem;">
+                            <span class="rounded-circle" style="width: 12px; height: 12px; background-color: #623a18;"></span>
+                            Brown
+                        </button>
+                        <button class="btn d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill" style="background-color: transparent; border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.85rem;">
+                            <span class="rounded-circle" style="width: 12px; height: 12px; background-color: #bf9270;"></span>
+                            Tan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- size selection -->
+                <div class="mb-5">
+                    <span class="d-block text-secondary small fw-bold text-uppercase mb-2" style="letter-spacing: 0.5px;">Size</span>
+                    <div class="d-flex gap-2">
+                        <button class="btn active" style="width: 45px; height: 45px; border: 1.5px solid #c026d3; background-color: rgba(192, 38, 211, 0.05); color: white; font-weight: bold; border-radius: 8px;">XS</button>
+                        <button class="btn" style="width: 45px; height: 45px; border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; border-radius: 8px;">S</button>
+                        <button class="btn" style="width: 45px; height: 45px; border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; border-radius: 8px;">M</button>
+                        <button class="btn" style="width: 45px; height: 45px; border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; border-radius: 8px;">L</button>
+                        <button class="btn" style="width: 45px; height: 45px; border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; border-radius: 8px;">XL</button>
+                    </div>
+                </div>
+
+                <!-- quantity and action -->
+                <div class="d-flex align-items-center gap-3">
+
+                    <!-- quantity button -->
+                    <div class="d-flex align-items-center rounded-3" style="border: 1px solid rgba(255,255,255,0.1); padding: 5px; background-color: rgba(255,255,255,0.02);">
+                        <button class="btn text-white px-3 border-0" onclick="decrementQty()" style="font-size: 1.2rem;">−</button>
+                        <span id="qty-count" class="px-3 fw-bold" style="font-size: 1.1rem; min-width: 30px; text-align: center;">1</span>
+                        <button class="btn text-white px-3 border-0" onclick="incrementQty()" style="font-size: 1.2rem;">+</button>
+                    </div>
+
+                    <!-- add to cart-->
+                    <button class="btn py-3 px-5 fw-bold d-flex align-items-center justify-content-center gap-2 flex-grow-1" style="background-color: #c026d3; color: white; border-radius: 12px; font-size: 1.05rem; border: none; transition: background 0.2s;" onmouseover="this.style.backgroundColor='#a21caf'" onmouseout="this.style.backgroundColor='#c026d3'" onclick="showToast()">
+                        <i class="fa-solid fa-bag-shopping"></i> Add to Cart
+                    </button>
+
+                    <!-- wishlist  -->
+                    <button class="btn d-flex align-items-center justify-content-center" style="width: 55px; height: 55px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background-color: rgba(255,255,255,0.02); color: white;" onclick="toggleWish(this)">
+                        <i class="fa-regular fa-heart" style="font-size: 1.2rem;"></i>
+                    </button>
+
+                </div>
+
+                <!-- feature box !-->
+                <div class="p-3 rounded-4 mt-3 text-start"
+                     style="border:1px solid rgba(255,255,255,0.08); background-color:rgba(255,255,255,0.01);">
+                    <div class="row text-white text-center text-sm-start g-3">
+                        <div class="col-sm-4 d-flex align-items-center gap-2 justify-content-center justify-content-sm-start">
+                            <i class="fa-solid fa-truck"
+                            style="#c026d3; font-size:1.2rem;"></i>
+                            <div class="text-start">
+                                <p class="mb-0 fw-bold small">Free Shipping</p>
+                                <p class="mb-0 text-secondary"
+                                style="font-size:0.75rem;">
+                                    Order over ₹1000
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4 d-flex align-items-center gap-2 justify-content-center justify-content-sm-start">
+                            <i class="fa-solid fa-rotate-left "
+                               style="#10b981; font-size:1.2rem;"></i>
+                            <div class="text-start">
+                                <p class="mb-0 fw-bold small">Easy Returns</p>
+                                <p class="mb-0 text-secondary" style="font-size:0.75rem;">30 Day Returns</p>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4 d-flex align-items-center gap-2 justify-content-center justify-content-sm-start">
+                            <i class="fa-solid fa-shield halved"
+                               style="#3b82f6; font-size:1.2rem;"></i>
+                            <div class="text-start">
+                                <p class="mb-0 fw-bold small">Secure Payment</p>
+                                <P class="mb-0 text-secondary" style="font-size:0.75rem;">SSL Encrypted</P>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+<!-- review !-->
+
+<div class="container py-5"
+     style="border-top:1px solid rgba(255,255,255,0.08); margin-top:40px;
+            border-bottom:1px solid rgba(255,255,255,0.08); margin-top:60px;">
+
+    <!-- section head !-->
+    <h3 class="fw-bold text-white text-start mb-4"
+        style="font-family:'inter', sans-serif;">Customer Reviews</h3>
+    <div class="row text-start g-4">
+
+        <!-- first review !-->
+        <div class="col-md-5 col-lg-4">
+            <div class="card h-100 p-4"
+                 style="background-color:rgba(255,255,255,0.01); border:1px solid rgba(255,255,255,0.05); border-radius:16px;">
+
+                <!-- stars !-->
+                <div class="text-warning mb-3" style="font-size:0.9rem;">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+                <!-- review text !-->
+                <p class="text-secondary lh-base mb-4"
+                style="font-size:0.95rem; color:#94a3b8;">
+                    "The quality of this jacket is outstanding.
+                    The leather is buttery soft and the fit is
+                    exactly as described. Worth every penny."
+                </p>
+                <div class="d-flex align-items-center gap-3">
+                    <img src="{% static 'alexandra.jpg' %}" alt="Sarah.M" class="rounded-circle"
+                         style="width:42px; height:42px; object-fit:cover; border: 1px solid rgba(255,255,255,0.1);">
+                    <div>
+                        <h6 class="mb-0 text-white fw-semibold"
+                            style="font-size:0.95rem;">Sarah.M</h6>
+                        <span class="text-secondary"style="font-size:0.8rem;">Jan 15, 2032</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- second review !-->
+        <div class="col-md-5 col-lg-4">
+            <div class="card h-100 p-4"
+                 style="background-color:rgba(255,255,255,0.01); border:1px solid rgba(255,255,255,0.05); border-radius:16px;">
+
+                <!-- stars !-->
+                <div class="text-warning mb-3" style="font-size:0.9rem;">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+
+                <!-- review text !-->
+                <p class="text-secondary lh-base mb-4"
+                style="font-size:0.95rem; color:#94a3b8;">
+                    "Beautiful jacket with excellent
+                    craftsmanship. I would recommend sizing
+                    down if you want a more fitted look."
+                </p>
+                <div class="d-flex align-items-center gap-3">
+                    <img src="{% static 'marcus.jpg' %}" alt="Sarah.M" class="rounded-circle"
+                         style="width:42px; height:42px; object-fit:cover; border: 1px solid rgba(255,255,255,0.1);">
+                    <div>
+                        <h6 class="mb-0 text-white fw-semibold"
+                            style="font-size:0.95rem;">James.T</h6>
+                        <span class="text-secondary"style="font-size:0.8rem;">Jan 10, 2032</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 🛍️ YOU MAY ALSO LIKE SECTION -->
+<div class="container py-5 text-start" style="border-top: 1px solid rgba(255,255,255,0.08); margin-top: 50px;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-white mb-0" style="font-family:'inter', sans-serif;">You May Also Like</h3>
+        <a href="{% url 'clothing' %}" class="text-decoration-none small fw-semibold" style="color: #c026d3;">View All</a>
+    </div>
+
+<div class="row g-4">
+        {% for item in recommendations %}
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card bg-transparent border-0 text-white h-100">
+
+                <!--  -->
+                <div class="product-img-container rounded-4 position-relative overflow-hidden">
+                    {% if item.image %}
+                    <a href="{% url 'minimal_leather' item.id %}">
+                        <img src="{{ item.image.url }}" class="product-img main-img w-100 h-100" alt="{{ item.title }}" style="object-fit: cover; height: 320px;">
+                        {% if item.hover_image %}
+                        <img src="{{ item.hover_image.url }}" class="product-img hover-img w-100 h-100" alt="{{ item.title }}" style="object-fit: cover; height: 320px;">
+                        {% endif %}
+                    </a>
+
+                    <!-- Wishlist Heart Button -->
+                    <div class="wishlist-btn" onclick="event.preventDefault(); event.stopPropagation(); toggleColor(this)">
+                        <i class="fa-regular fa-heart"></i>
+                    </div>
+                    {% else %}
+                        <div class="no-image-box d-flex align-items-center justify-content-center bg-dark text-secondary rounded-4" style="height: 320px;">No Image</div>
+                    {% endif %}
+
+                    <!-- Hover Add to Cart -->
+                    <button class="add-to-cart-btn btn btn-light rounded-pill fw-bold shadow-sm"
+                            onclick="event.preventDefault(); event.stopPropagation(); showToast();">
+                        <i class="fa-solid fa-bag-shopping me-2"></i>
+                        Add to Cart
+                    </button>
+
+                    <!-- Badges -->
+                    <div class="position-absolute top-0 start-0 m-3 d-flex flex-column gap-2" style="z-index: 10;">
+                        {% if item.old_price %}
+                            <span class="badge bg-danger rounded-pill px-3 py-2 fw-bold" style="font-size: 0.75rem;">
+                            -{{ item.discount_percentage }}% </span>
+                        {% endif %}
+                        {% if item.is_bestseller %}
+                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2 fw-bold" style="font-size: 0.75rem;">Bestseller</span>
+                        {% endif %}
+                        {% if item.is_new %}
+                            <span class="badge bg-success rounded-pill px-3 py-2 fw-bold" style="font-size: 0.75rem;">New</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Product Details -->
+                <div class="card-body px-0 pt-3">
+                    <div class="d-flex justify-content-between align-items-center text-secondary small mb-1">
+                        <span class="text-uppercase tracking-wider" style="font-size: 0.8rem; letter-spacing: 0.5px;">{{ item.category }}</span>
+                        <span class="text-warning fw-bold">★ <span class="text-white ms-1">{{ item.rating }}</span></span>
+                    </div>
+
+                    <a href="{% url 'minimal_leather' item.id %}" class="text-decoration-none">
+                        <h6 class="card-title my-1 fw-bold text-white text-truncate" style="font-size: 1rem;">{{ item.title }}</h6>
+                    </a>
+
+                    <div class="mt-2 d-flex align-items-center">
+                        <span class="fw-bold fs-5">₹{{ item.price }}</span>
+                        {% if item.old_price %}
+                            <span class="text-decoration-line-through text-secondary small ms-2">₹{{ item.old_price }}</span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Color Dots -->
+                    <div class="mt-3 d-flex gap-2">
+                        <span class="rounded-circle" style="width: 14px; height: 14px; background-color: #d7ccc8; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;"></span>
+                        <span class="rounded-circle" style="width: 14px; height: 14px; background-color: #212529; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;"></span>
+                        <span class="rounded-circle" style="width: 14px; height: 14px; background-color: #3e2723; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;"></span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 py-4 text-center text-secondary">
+            No related products found in this category.
+        </div>
+        {% endfor %}
+    </div>
+
+<div id="toast" style="position: fixed; bottom: 20px; right: 20px; background-color: white;  color: black; padding: 16px 24px; border-radius: 12px; display: none; align-items: center; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.5); font-family: 'Inter', sans-serif; transition: all 0.3s ease;">
+    <i class="fa-solid fa-check text-success me-3" style="font-size: 1.25rem;"></i>
+    <span class="">Product Added To Cart</span>
+</div>
+
+
+
+<footer class="footer-section text-white pt-5 pb-4 mt-5"
+        style="width: 100vw; position: absolute; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; padding-left: 60px; padding-right: 60px; box-sizing: border-box;">
+
+    <!-- 1. NEWSLETTER CONTAINER -->
+    <div style="width: 100%;">
+
+        <div class="row align-items-center justify-content-between pb-4 g-4">
+            <div class="col-lg-6 text-start">
+                <h3 class="fw-bold text-white mb-2" style="font-size:1.5rem;">Join Our Newsletter</h3>
+                <p class="text-secondary mb-0">Get 15% off your first order and stay updated on new arrivals.</p>
+            </div>
+
+            <div class="col-lg-5 ms-auto" style="position:relative;">
+                <form class="d-flex gap-2" action="{% url 'subscribe_newsletter' %}" method="POST">
+                    {% csrf_token %}
+                    <input type="email" name="email" class="form-control footer-newsletter-input" placeholder="Enter your email:" required>
+                    <button type="submit" class="btn footer-newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FULL WIDTH HR LINE ================= -->
+    <hr class="border-secondary border-opacity-15 my-0 w-100">
+
+    <!-- 2. MAIN FOOTER LINKS CONTAINER -->
+    <div style="width: 100%;">
+        <!--main footer link grid-->
+        <div class="row pt-5 pb-5 g-4 text-start">
+
+            <!-- brand about -->
+            <div class="col-lg-4 col-md-6">
+                <h5 class="fw-bold text-white mb-3">
+                    <span class="fw-bold fs-3 abc">
+                        <i class="bi bi-box-seam-fill"></i> ABC
+                    </span>
+                </h5>
+                <p class="text-secondary small">Discover curated collections of premium fashion,accessories,and lifestyle prosucts.</p>
+            </div>
+
+            <!-- links -->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-uppercase fw-semibold mb-3">Shop</h6>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                    <li><a href="{% url 'clothing' %}" class="text-secondary text-decoration-none">Clothing</a></li>
+                    <li><a href="{% url 'accessories' %}" class="text-secondary text-decoration-none">Accessories</a></li>
+                    <li><a href="{% url 'footwear' %}" class="text-secondary text-decoration-none">Footwear</a></li>
+                    <li><a href="{% url 'bags' %}" class="text-secondary text-decoration-none">Bags</a></li>
+                    <li><a href="{% url 'jewellery' %}" class="text-secondary text-decoration-none">Jewellery</a></li>
+                    <li><a href="watches" class="text-secondary text-decoration-none">Watches</a></li>
+                </ul>
+            </div>
+
+            <!-- help -->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-uppercase fw-semibold mb-3">Help</h6>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                    <li><a href="#" class="text-secondary text-decoration-none">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- about-->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-uppercase fw-semibold mb-3">About Us</h6>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                    <li><a href="#" class="text-secondary text-decoration-none">Our Story</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+
+
+<script>
+    function changeImage(imgUrl, el) {
+        document.getElementById('main-product-image').src = imgUrl;
+
+        let thumbnails = document.querySelectorAll('.thumbnail-box');
+        thumbnails.forEach(function(box) {
+            box.style.borderColor = 'rgba(255,255,255,0.1)';
+        });
+
+        el.style.borderColor = '#c026d3';
+    }
+
+    function incrementQty() {
+        let qty = document.getElementById('qty-count');
+        let current = parseInt(qty.innerText);
+        qty.innerText = current + 1;
+    }
+
+    function decrementQty() {
+        let qty = document.getElementById('qty-count');
+        let current = parseInt(qty.innerText);
+        if (current > 1) {
+            qty.innerText = current - 1;
+        }
+    }
+
+    function toggleWish(btn) {
+        let icon = btn.querySelector('i');
+        icon.classList.toggle('fa-regular');
+        icon.classList.toggle('fa-solid');
+        if (icon.classList.contains('fa-solid')) {
+            icon.style.color = '#c026d3';
+            btn.style.borderColor = '#c026d3';
+        } else {
+            icon.style.color = 'white';
+            btn.style.borderColor = 'rgba(255,255,255,0.1)';
+        }
+    }
+
+    function showToast() {
+        const toast = document.getElementById("toast");
+
+        toast.style.display = "flex";
+        toast.style.opacity = "1";
+        toast.style.transform = "translateY(0)";
+
+        setTimeout(function() {
+            toast.style.opacity = "0";
+            toast.style.transform = "translateY(10px)";
+            setTimeout(function() {
+                toast.style.display = "none";
+            }, 300);
+        }, 2000);
+    }
+
+    function toggleColor(element) {
+        let icon = element.querySelector("i");
+
+        icon.classList.toggle("fa-regular");
+        icon.classList.toggle("fa-solid");
+
+        if(icon.classList.contains("fa-solid")){
+            icon.style.color = 'red';
+        } else {
+            icon.style.color = 'black';
+        }
+    }
+</script>
+{% endblock  %}

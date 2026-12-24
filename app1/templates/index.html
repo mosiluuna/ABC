@@ -1,0 +1,854 @@
+{% extends 'master.html' %}
+{% load static %}
+
+
+
+
+{% block content %}
+
+<div id="hero" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html"
+     xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
+    <div class="container h-100">
+        <div class="row h-100 align-items-center">
+
+            <!-- Left Side -->
+            <div class="col-lg-12">
+
+                <div class="spring">
+                    Spring/Summer 2032 Collection
+                </div>
+
+                <h1 class="elevate">Elevate Your</h1>
+
+                <h1 class="everyday">
+                    Everyday Style
+                </h1>
+
+                <p class="discover">
+                    Discover curated collections of premium fashion and lifestyle<br>
+                    products. Timeless designs crafted for the modern individual.
+                </p>
+-
+                <div class="hero-buttons">
+
+                    <button class="shop-btn"
+                        onclick="window.location.href='{% url 'shop' %}'">
+                        Shop Collection ➜
+                    </button>
+
+                    <button class="btn-category"
+                        onclick="window.location.href='{% url 'categories' %}'">
+                        Browse Categories
+                    </button>
+
+                </div>
+
+                <div class="line"></div>
+
+                <div class="stats">
+
+                    <div class="item">
+                        <h2>50K+</h2>
+                        <p>Happy Customers</p>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="item">
+                        <h2>4.9 ⭐</h2>
+                        <p>Average Rating</p>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="item">
+                        <h2>500+</h2>
+                        <p>Premium Products</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Right Side -->
+            <div class="col-lg-5">
+
+                <div class="right-cards">
+
+                    <div class="info-card">
+                        <div class="icon gift">
+                            <i class="fa-solid fa-gift"></i>
+                        </div>
+
+                        <div>
+                            <h3>Free Shipping</h3>
+                            <p>On orders over $100</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon secure">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+
+                        <div>
+                            <h3>Secure Checkout</h3>
+                            <p>100% protected payment</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="scroll-indicator">
+        <p>SCROLL</p>
+        <i class="fa-solid fa-chevron-down"></i>
+    </div>
+
+</div>
+
+<div class="feature-line"></div>
+
+<div class="truck-column">
+    <i class="fa-solid fa-truck"></i>
+    <h4>Free Shipping</h4>
+    <p>Free shipping on all orders over
+    $100. Express delivery available.</p>
+</div>
+
+<div class="secure-column">
+    <i class="fa-solid fa-lock"></i>
+    <h4>Secure Payment</h4>
+    <p>Your payment information is <br>
+    is processed securely with SSL <br>
+    encryption.</p>
+</div>
+
+<div class="easy-column">
+    <i class="fa-solid fa-rotate-left"></i>
+    <h4>Easy Returns</h4>
+    <p>30-day return policy. No<br>
+    questions asked, hassle-free<br>
+    returns.</p>
+</div>
+
+<div class="twenty-column">
+    <i class="fa-solid fa-headset"></i>
+    <h4>24/7 Support</h4>
+    <p>Our support team is available<br>
+    around the clock to assist you.</p>
+</div>
+
+<div class="feature-line2"></div>
+
+<div class="text">
+<h3>Featured Products</h3>
+<p>Discover our handpicked selection of trending items</p>
+</div>
+
+<a href="/shop" class="view">
+    View All Products
+    <span class="arrow"> ➜ </span>
+</a>
+
+
+<!-- PRODUCT GRID START -->
+<!-- Bootstrap Grid System (row and columns) മാത്രം ഉപയോഗിച്ചിരിക്കുന്നു -->
+<div class="container my-5">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4 text-start">
+
+        {% for product in products %}
+        <div class="col">
+            <!-- Product Card -->
+            <div class="card bg-transparent border-0 text-white h-100">
+
+                <!-- Image Container with Hover Effect & Badges -->
+                <div class="product-img-container rounded-4">
+                    {% if product.image %}
+                    <a href="{% url 'minimal_leather' product.id %}">
+                        <img src="{{ product.image.url }}" class="product-img  main-img " alt="{{ product.title }}">
+                        {% if product.hover_image %}
+                        <img src="{{ product.hover_image.url }}" class="product-img  hover-img " alt="{{ product.title }}">
+                        {% endif %}
+                    </a>
+                        <div class="wishlist-btn" onclick="toggleColor(this)">
+                            <i class="fa-regular fa-heart" ></i>
+                        </div>
+                    {% else %}
+                        <div class="no-image-box">No Image</div>
+                    {% endif %}
+
+                    <!-- Hover 'Add to Cart' Button -->
+                    <a href="{% url 'add_to_cart' product.id %}" data-add-cart data-title="{{ product.title}}"
+                       class="add-to-cart-btn btn btn-light rounded-pill fw-bold shadow-sm">
+                        <i class="fa-solid fa-bag-shopping me-2"></i>
+                        Add to Cart
+                    </a>
+
+                    <!-- Badges (Top Left) -->
+                    <div class="position-absolute top-0 start-0 m-3 d-flex flex-column gap-2" style="z-index: 10;">
+                        {% if product.old_price %}
+                            <span class="badge bg-danger rounded-pill px-3 py-2 fw-bold" style="font-size: 0.75rem;">
+                            -{{ product.discount_percentage}}% </span>
+                        {% endif %}
+                        {% if product.is_bestseller %}
+                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2 fw-bold" style="font-size: 0.75rem;">Bestseller</span>
+                        {% endif %}
+                        {% if product.is_new %}
+                            <span class="badge bg-success rounded-pill px-3 py-2 fw-bold" style="font-size: 0.75rem;">New</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Product Details -->
+                <div class="card-body px-0 pt-3">
+                    <div class="d-flex justify-content-between align-items-center text-secondary small mb-1">
+                        <span class="text-uppercase tracking-wider" style="font-size: 0.8rem; letter-spacing: 0.5px;">{{ product.category }}</span>
+                        <span class="text-warning fw-bold">★ <span class="text-white ms-1">{{ product.rating }}</span></span>
+                    </div>
+
+                    <h6 class="card-title my-1 fw-bold text-white text-truncate" style="font-size: 1rem;">{{ product.title }}</h6>
+
+                    <div class="mt-2 d-flex align-items-center">
+                        <span class="fw-bold fs-5">₹{{ product.price }}</span>
+                        {% if product.old_price %}
+                            <span class="text-decoration-line-through text-secondary small ms-2">₹{{ product.old_price }}</span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Color Dots -->
+                    <div class="mt-3 d-flex gap-2">
+                        <span class="rounded-circle" style="width: 14px; height: 14px; background-color: #d7ccc8; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;"></span>
+                        <span class="rounded-circle" style="width: 14px; height: 14px; background-color: #212529; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;"></span>
+                        <span class="rounded-circle" style="width: 14px; height: 14px; background-color: #3e2723; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;"></span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-secondary my-5">
+            <p>No featured products available at the moment.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+<!-- PRODUCT GRID END -->
+
+    <div id="toast">
+        <i class="fa-solid fa-check text-success me-3"></i><span id="toast-text">Product Added To Cart</span>
+    </div>
+
+
+
+ <div class="bluediv">
+    <div class="container">
+        <div class="category-section">
+            <h2>Shop by Category</h2>
+            <p class="subtitle">Explore our curated collections and find exactly what you're looking for</p>
+
+            <div class="card-grid">
+                <a href="{% url 'clothing' %}" class="category-card category-card-tall">
+                    <div class="category-image"
+                      style="background-image: url('{% static "clothing.jpg" %}');">
+                    </div>
+                    <div class="card-content">
+                        <div class="text-info">
+                        <h3>Clothing</h3>
+                        <p>120 Products</p>
+                        </div>
+                        <span class="shop-now-btn">Shop Now →</span>
+                    </div>
+                </a>
+
+
+                <a href="{% url 'accessories' %}" class="category-card">
+                <div class="category-image" style="background-image: url('{% static "accessories.jpg" %}');"></div>
+                    <div class="card-content">
+                        <div class="text-info">
+                        <h3>Accessories</h3>
+                        <p>86 Products</p>
+                        </div>
+                        <span class="shop-now-btn">Shop Now →</span>
+                    </div>
+                </a>
+
+                <a href="{% url 'footwear' %}" class="category-card">
+                <div class="category-image" style="background-image: url('{% static "footwear.jpg" %}');"></div>
+                    <div class="card-content">
+                        <div class="text-info">
+                        <h3>Footwear</h3>
+                        <p>52 Products</p>
+                        </div>
+                        <span class="shop-now-btn">Shop Now →</span>
+                    </div>
+                </a>
+
+                <a href="{% url 'bags' %}" class="category-card">
+                <div class="category-image" style="background-image: url('{% static "bags.jpg" %}');"></div>
+                    <div class="card-content">
+                        <div class="text-info">
+                        <h3>Bags</h3>
+                        <p>38 Products</p>
+                        </div>
+                        <span class="shop-now-btn"">Shop Now →</span>
+                    </div>
+                </a>
+
+
+                <a href="{% url 'jewellery' %}" class="category-card">
+                <div class="category-card" style="background-image: url('{% static "jewellery.jpg" %}');"></div>
+                    <div class="card-content">
+                        <div class="text-info">
+                        <h3>Jewellery</h3>
+                        <p>64 Products</p>
+                        </div>
+                        <span class="shop-now-btn">Shop Now →</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="watches-banner-wrapper ">
+                <a href="{% url 'watches' %}" class="category-card watches-wide-card">
+                <div class="category-image" style="background-image: url('{% static "watches.jpg" %}');"></div>
+                    <div class="card-content">
+                        <div class="text-info">
+                        <h3>Watches</h3>
+                        <p>28 Products</p>
+                        </div>
+                        <span class="shop-now-btn">Shop Now →</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+
+
+<div class="new mt-5">
+    <div class="top">
+    <i class="fa-solid fa-circle blink-dot "></i>
+    <h4>Just Dropped</h4>
+    </div>
+    <h2>New Arrivals</h2>
+    <p >Fresh styles added to our collection</p>
+</div>
+
+<a href="{% url 'shop' %}" class="see-all" >See All New
+    <span class="arrow">→</span>
+</a>
+
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4 mt-4 text-start"
+style="margin-left:80px; margin-right:80px;">
+
+    {% for product in new_products %}
+
+    <div class="col">
+        <div class="card bg-transparent border-0 text-white h-100">
+
+            <div class="product-img-container rounded-4">
+
+                {% if product.image %}
+                <a href="{% url 'minimal_leather' product.id %}">
+                    <img src="{{ product.image.url }}"
+                         class="product-img main-img"
+                         alt="{{ product.title }}">
+                </a>
+
+
+
+                    <div class="wishlist-btn" onclick="toggleColor(this)">
+                        <i class="fa-regular fa-heart"></i>
+                    </div>
+
+                {% else %}
+                    <div class="no-image-box">No Image</div>
+                {% endif %}
+
+                <a href="{% url 'add_to_cart' product.id %}" data-add-cart data-title="{{ product.title}}"
+                       class="add-to-cart-btn btn btn-light rounded-pill fw-bold shadow-sm">
+                        <i class="fa-solid fa-bag-shopping me-2"></i>
+                        Add to Cart
+                </a>
+
+                <!-- Badges -->
+                <div class="position-absolute top-0 start-0 m-3 d-flex flex-column gap-2"
+                     style="z-index:10;">
+
+                    {% if product.old_price %}
+                        <span class="badge bg-danger rounded-pill px-3 py-2 fw-bold">
+                            -{{ product.discount_percentage }}%
+                        </span>
+                    {% endif %}
+
+                    {% if product.is_bestseller %}
+                        <span class="badge bg-warning text-dark rounded-pill px-3 py-2 fw-bold">
+                            Bestseller
+                        </span>
+                    {% endif %}
+
+                    {% if product.is_new %}
+                        <span class="badge bg-success rounded-pill px-3 py-2 fw-bold">
+                            New
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <div class="card-body px-0 pt-3">
+
+                <div class="d-flex justify-content-between align-items-center text-secondary small mb-1">
+
+                    <span class="text-uppercase">
+                        {{ product.category }}
+                    </span>
+
+                    <span class="text-warning fw-bold">
+                        ★ <span class="text-white ms-1">
+                            {{ product.rating }}
+                        </span>
+                    </span>
+
+                </div>
+
+                <h6 class="card-title my-1 fw-bold text-white text-truncate">
+                    {{ product.title }}
+                </h6>
+
+                <div class="mt-2 d-flex align-items-center">
+                    <span class="fw-bold fs-5">
+                        ₹{{ product.price }}
+                    </span>
+
+                    {% if product.old_price %}
+                        <span class="text-decoration-line-through text-secondary small ms-2">
+                            ₹{{ product.old_price }}
+                        </span>
+                    {% endif %}
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                    <span class="rounded-circle"
+                          style="width:14px; height:14px; background:#d7ccc8;">
+                    </span>
+
+                    <span class="rounded-circle"
+                          style="width:14px; height:14px; background:#212529;">
+                    </span>
+
+                    <span class="rounded-circle"
+                          style="width:14px; height:14px; background:#3e2723;">
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    {% endfor %}
+
+</div>
+    </div>
+</div>
+
+
+<div class="pink-div">
+    <div class="container">
+        <div class="limited">
+            <i class="fa-solid fa-clock "></i>
+            Limited Time Offer
+        </div>
+            <h4>Season Sale</h4>
+            <p>Up to 50% on selected items</p>
+
+        <div class="shop-all">
+            <a  href="{% url 'shop' %}">
+                Shop All Sale
+                <span class="arrow">→</span>
+            </a>
+        </div>
+
+        <div class="row row-cols-1  row-cols-sm-2 row-cols-md-4 g-4 mt-4 text-start">
+
+            {% for product in sale_products %}
+
+            <div class="col">
+                <div class="card dark-product-card border-0 text-white h-100 p-3">
+
+                    <div class="product-img-container rounded-4 overflow-hidden position-relative mb-3">
+
+
+                        {% if product.image %}
+                        <a href="{% url 'minimal_leather' product.id %}">
+                        <img src="{{ product.image.url }}"
+                            class="product-img">
+                        </a>>
+                            <div class="wishlist-btn" onclick="toggleColor(this)">
+                        <i class="fa-regular fa-heart"></i>
+                            </div>
+
+
+                        {% endif %}
+
+
+
+                        <a href="{% url 'add_to_cart' product.id %}" data-add-cart data-title="{{ product.title}}"
+                       class="add-to-cart-btn btn btn-light rounded-pill fw-bold shadow-sm">
+                        <i class="fa-solid fa-bag-shopping me-2"></i>
+                        Add to Cart
+                        </a>
+
+                        <div class="position-absolute top-0 start-0 m-0 d-flex flex-column gap-2">
+
+                            {% if product.old_price %}
+                            <span class="badge bg-danger rounded-pill px-3 py-2">
+                                -{{ product.discount_percentage }}%
+                            </span>
+                            {% endif %}
+
+                        </div>
+                    </div>
+
+                    <div class="card-body p-0 d-flex flex-column justify-content-between">
+
+                        <div class="d-flex justify-content-between align-items-center text-secondary small mb-1">
+
+                            <span class="text-uppercase">
+                                {{ product.category }}
+                            </span>
+
+                            <span class="text-warning fw-bold">
+                                ★ <span class="text-white ms-1">
+                            {{ product.rating }}
+                                </span>
+                            </span>
+
+                        </div>
+
+                        <h5 class="mt-2">
+                            {{ product.title }}
+                        </h5>
+
+                        <div class="mt-2">
+
+                            <span class="fw-bold fs-4">
+                                ₹{{ product.price }}
+                            </span>
+
+                            {% if product.old_price %}
+                            <span class="text-decoration-line-through text-secondary ms-2">
+                                ₹{{ product.old_price }}
+                            </span>
+                            {% endif %}
+
+                            <div class="mt-3 d-flex gap-2">
+                    <span class="rounded-circle"
+                          style="width:14px; height:14px; background:#d7ccc8;">
+                    </span>
+
+                    <span class="rounded-circle"
+                          style="width:14px; height:14px; background:#212529;">
+                    </span>
+
+                    <span class="rounded-circle"
+                          style="width:14px; height:14px; background:#3e2723;">
+                    </span>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            {% endfor %}
+        </div>
+
+
+        <div class="countdown-container">
+            <div class="time-box">
+                <div class="number" id="days">00</div>
+                <div class="label">Days</div>
+            </div>
+
+            <div class="colon">:</div>
+
+            <div class="time-box">
+                <div class="number" id="hours">00</div>
+                <div class="label">Hours</div>
+            </div>
+
+            <div class="colon">:</div>
+
+            <div class="time-box">
+                <div class="number" id="minutes">00</div>
+                <div class="label">Minutes</div>
+            </div>
+
+            <div class="colon">:</div>
+
+            <div class="time-box">
+                <div class="number" id="seconds">00</div>
+                <div class="label">Seconds</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="what">
+    <h2>What Our Customers Say</h2>
+    <p>Join thousands of satisfied customers who love shopping with us</p>
+</div>
+
+
+<div class="review-container">
+
+    <div class="review">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Luxe has become my go-to for quality basics and statement pieces. The attention to detail and customer service is unmatched."</p>
+        <div class="user-info">
+            <img src="{% static 'alexandra.jpg' %}" class="user-img">
+            <div class="user-details">
+                <h4>Alexandra Chen</h4>
+                <span>Los Angeles, CA</span>
+            </div>
+            <span class="verified-badge">✓ Verified</span>
+        </div>
+    </div>
+
+    <div class="review">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Finally found a brand that balances quality, style, and sustainability. Every purchase has exceeded my expectations."</p>
+        <div class="user-info">
+            <img src="{% static 'marcus.jpg'%}" class="user-img">
+            <div class="user-details">
+                <h4>Marcus Johnson</h4>
+                <span>Chicago, IL</span>
+            </div>
+            <span class="verified-badge">✓ Verified</span>
+        </div>
+    </div>
+
+    <div class="review">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The cashmere sweater is hands down the softest thing I own. Worth the investment for pieces that last"</p>
+        <div class="user-info">
+            <img src="{% static 'sophie.jpg' %}" class="user-img">
+            <div class="user-details">
+            <h4>Sophie Williams</h4>
+            <span>Miami, FL</span>
+            </div>
+
+        <span class="verified-badge">✓ Verified</span>
+        </div>
+        </div>
+    </div>
+ <div class="border-top border-secondary mx-auto" style="width:80%; margin-top:80px; "></div>
+
+
+
+<div class="trust-badges-container" style="clear: both; width: 100%; display: flex; justify-content: center; margin: 30px auto;">
+    <div class="trust-badge">
+        <i class="fa-solid fa-layer-group badge-icon"></i>
+        <span>Trustpilot</span>
+    </div>
+
+    <div class="trust-badge">
+        <i class="fa-solid fa-shield-halved badge-icon"></i>
+        <span>SSL Secured</span>
+    </div>
+
+    <div class="trust-badge">
+        <i class="fa-solid fa-circle-check badge-icon"></i>
+        <span>Verified Reviews</span>
+    </div>
+</div>
+
+<section class="newsletter-promo-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <!-- subscription form -->
+            <div class="col-lg-6 text-start">
+                <h2 class="display-6 fw-bold text-white mb-3">Get 20% off Your First Order </h2>
+                <p class="text-white mb-4 fs-6">
+                    Sign Up fot our newsletter and receive exclusive offers, early access to new collections, and style inspiration.
+                </p>
+
+                <form class="d-flex gap-2 mb-3" action="{% url 'subscribe_newsletter' %}" method="POST">
+                    {% csrf_token %}
+                    <input type="email" name="email" class="form-control newsletter-input" placeholder="Enter your email" required >
+                    <button type="submit" class="btn newsletter-btn">Subscribe </button>
+                </form>
+
+                <p class="" style="font-size:0.8rem; color:#94a3b8; font-size:15px;">
+                    By Subscribing, you agree to our Privacy policy and consent to receive updates.
+                </p>
+            </div>
+
+            <!-- feature card -->
+            <div class="col-lg-6">
+                <div class="row g-3">
+
+                    <!-- card1 -->
+                    <div class="col-sm-6">
+                        <div class="promo-card">
+                            <div class="icon-box icon-purple">
+                                <i class="fa-solid fa-gift"></i>
+                            </div>
+                            <h5>Exclusive Offers</h5>
+                            <p>Get member-only discounts and early access to sales</p>
+                        </div>
+                    </div>
+
+                    <!-- card2 -->
+
+                    <div class="col-sm-6">
+                        <div class="promo-card">
+                            <div class="icon-box icon-orange">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <h5>New Arrivals Firsts</h5>
+                            <p>Be the first to know about new collections </p>
+                        </div>
+                    </div>
+
+                    <!-- card3 -->
+                    <div class="col-sm-6">
+                        <div class="promo-card">
+                            <div class="icon-box icon-green">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <h5>Free Returns</h5>
+                            <p>Extended 60-day returns for subscribers</p>
+                        </div>
+                    </div>
+
+                    <!-- card4 -->
+                    <div class="col-sm-6">
+                        <div class="promo-card">
+                            <div class="icon-box icon-blue">
+                                <i class="fa-regular fa-heart"></i>
+                            </div>
+                            <h5>Style Tips</h5>
+                            <p>Curated looks and styling inspiration</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+</section>
+
+
+<footer class="footer-section text-white pt-5 pb-4">
+
+    <!-- 1. NEWSLETTER CONTAINER -->
+    <div class="container">
+
+        <div class="row align-items-center justify-content-between pb-4 g-4">
+            <div class="col-lg-6 text-start">
+                <h3 class="fw-bold text-white mb-2" style="font-size:1.5rem;">Join Our Newsletter</h3>
+                <p class="text-secondary mb-0">Get 15% off your first order and stay updated on new arrivals.</p>
+            </div>
+
+            <div class="col-lg-5 ms-auto" style="position:relative;">
+                <form class="d-flex gap-2" action="{% url 'subscribe_newsletter' %}" method="POST">
+                    {% csrf_token %}
+                    <input type="email" name="email" class="form-control footer-newsletter-input" placeholder="Enter your email:" required>
+                    <button type="submit" class="btn footer-newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FULL WIDTH HR LINE ================= -->
+    <hr class="border-secondary border-opacity-15 my-0 w-100">
+
+    <!-- 2. MAIN FOOTER LINKS CONTAINER -->
+    <div class="container">
+        <!--main footer link grid-->
+        <div class="row pt-5 pb-5 g-4 text-start">
+
+            <!-- brand about -->
+            <div class="col-lg-4 col-md-6">
+                <h5 class="fw-bold text-white mb-3">
+                    <span class="fw-bold fs-3 abc">
+                        <i class="bi bi-box-seam-fill"></i> ABC
+                    </span>
+                </h5>
+                <p class="text-secondary small">Discover curated collections of premium fashion,accessories,and lifestyle prosucts.</p>
+            </div>
+
+            <!-- links -->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-uppercase fw-semibold mb-3">Shop</h6>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                    <li><a href="{% url 'clothing' %}" class="text-secondary text-decoration-none">Clothing</a></li>
+                    <li><a href="{% url 'accessories' %}" class="text-secondary text-decoration-none">Accessories</a></li>
+                    <li><a href="{% url 'footwear' %}" class="text-secondary text-decoration-none">Footwear</a></li>
+                    <li><a href="{% url 'bags' %}" class="text-secondary text-decoration-none">Bags</a></li>
+                    <li><a href="{% url 'jewellery' %}" class="text-secondary text-decoration-none">Jewellery</a></li>
+                    <li><a href="watches" class="text-secondary text-decoration-none">Watches</a></li>
+                </ul>
+            </div>
+
+            <!-- help -->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-uppercase fw-semibold mb-3">Help</h6>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                    <li><a href="#" class="text-secondary text-decoration-none">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- about-->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-uppercase fw-semibold mb-3">About Us</h6>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                    <li><a href="#" class="text-secondary text-decoration-none">Our Story</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+
+
+<script>
+
+
+function toggleColor(element) {
+
+    let icon = element.querySelector("i");
+
+    icon.classList.toggle("fa-regular");
+    icon.classList.toggle("fa-solid");
+
+    if(icon.classList.contains ("fa-solid") ){
+        icon.style.color = 'red';
+    }
+    else{
+        icon.style.color = 'black';
+    }
+
+}
+</script>
+{% endblock %}

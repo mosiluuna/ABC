@@ -1,0 +1,266 @@
+{% extends 'master.html' %}
+{% load static %}
+
+{% block title %}
+Category Page
+{% endblock %}
+
+{% block content %}
+<div class="w-100 py-4" style="background-color:black; border-bottom: 1px solid rgba(255,255,255,0.08);">
+<div class="container ">
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 align-items-center small " style="font-size:0.85rem;">
+
+            <li class="breadcrumb-item">
+                <a href="{% url 'index' %}"
+                   class="text-secondary text-decoration-none">
+                    Home
+                </a>
+            </li>
+
+            <li class="breadcrumb-item active text-white">
+                Categories
+            </li>
+
+        </ol>
+    </nav>
+</div>
+</div>
+<div class="border-bottom border-secondary border-opacity-25  mb-5 w-100"></div>
+
+
+    <!-- Categories content -->
+
+<div class="container text-center py-5">
+    <h3 class="fw-bold text-white mb-3" style="font-size:2.2rem; letter-spacing:-0.5px;">
+        Shop By Category
+    </h3>
+
+    <p class="text-secondary mx-auto mb-0" style="max-width:600px; font-size:1rem; line-height:1.6;">
+        Explore our carefully curated collections and find exactly what you're looking for
+    </p>
+</div>
+
+<div class="container pb-5">
+    <!-- column grid !-->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+        <!-- clothing !-->
+        <div class="col">
+            <a href="\clothing" class="category-card-wrapper text-decoration-none">
+                <div class="category-card rounded-4 position-relative overflow-hidden ">
+
+                    <!-- image div !-->
+                    <div class="category-card-bg position-absolute w-100 h-100"
+                         style="background-image:url('static/clothing.jpg');"></div>
+
+                    <div class="category-card-overlay position-relative d-flex flex-column justify-content-end p-4 h-100">
+                        <h4 class="fw-bold text-white mb-1">Clothing</h4>
+                        <p class="text-white-50 small mb-1">Premium apparel for every occasion </p>
+                        <span class="text-white-50 small mb-3">124 Products</span>
+                        <div class="shop-now-link text-white fw-semibold small d-inline-flex align-items-center gap-2">
+                            Shop Now<i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Accessories!-->
+
+        <div class="col">
+            <a href="\accessories" class="category-card-wrapper text-decoration-none">
+                <div class="category-card rounded-4 position-relative overflow-hidden">
+
+
+                    <div class="category-card-bg position-absolute w-100 h-100"
+                         style="background-image:url('static/accessories.jpg');"></div>
+
+                    <div class="category-card-overlay position-relative d-flex flex-column justify-content-end p-4 h-100">
+                        <h4 class="fw-bold text-white mb-1">Accessories</h4>
+                        <p class="text-white-50 small mb-1">Complete your look with our accessories</p>
+                        <span class="text-white-50 small mb-3">86 Products</span>
+                        <div class="shop-now-link text-white fw-semibold small d-inline-flex align-items-center gap-2">
+                            Shop Now
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Footwear !-->
+
+        <div class="col">
+            <a href="\footwear" class="category-card-wrapper text-decoration-none">
+                <div class="category-card rounded-4 position-relative overflow-hidden">
+
+
+                    <div class="category-card-bg position-absolute w-100 h-100"
+                         style="background-image:url('static/footwear.jpg');"></div>
+
+                    <div class="category-card-overlay position-relative d-flex flex-column justify-content-end p-4 h-100">
+                        <h4 class="fw-bold text-white mb-1">Footwear</h4>
+                        <p class="text-white-50 small mb-1">Step out in style</p>
+                        <span class="text-white-50 small mb-3">52 Products</span>
+                        <div class="shop-now-link text-white fw-semibold small d-inline-flex align-items-center gap-2">
+                            Shop Now
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Bags !-->
+
+        <div class="col">
+            <a href="\bags" class="category-card-wrapper text-decoration-none">
+                <div class="category-card rounded-4 position-relative overflow-hidden">
+
+
+                    <div class="category-card-bg position-absolute w-100 h-100"
+                         style="background-image:url('static/bags.jpg');"></div>
+
+                    <div class="category-card-overlay position-relative d-flex flex-column justify-content-end p-4 h-100">
+                        <h4 class="fw-bold text-white mb-1">Bags</h4>
+                        <p class="text-white-50 small mb-1">Luxury bags for every lifestyle</p>
+                        <span class="text-white-50 small mb-3">38 Products</span>
+                        <div class="shop-now-link text-white fw-semibold small d-inline-flex align-items-center gap-2">
+                            Shop Now
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Jewellery !-->
+
+        <div class="col">
+            <a href="\jewellery" class="category-card-wrapper text-decoration-none">
+                <div class="category-card rounded-4 position-relative overflow-hidden">
+
+
+                    <div class="category-card-bg position-absolute w-100 h-100"
+                         style="background-image:url('static/jewellery.jpg');"></div>
+
+                    <div class="category-card-overlay position-relative d-flex flex-column justify-content-end p-4 h-100">
+                        <h4 class="fw-bold text-white mb-1">Jewellery</h4>
+                        <p class="text-white-50 small mb-1">Timeless pieces that shine</p>
+                        <span class="text-white-50 small mb-3">64 Products</span>
+                        <div class="shop-now-link text-white fw-semibold small d-inline-flex align-items-center gap-2">
+                            Shop Now
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <!-- Watches !-->
+
+        <div class="col">
+            <a href="\watches" class="category-card-wrapper text-decoration-none">
+                <div class="category-card rounded-4 position-relative overflow-hidden">
+
+
+                    <div class="category-card-bg position-absolute w-100 h-100"
+                         style="background-image:url('static/watches.jpg');"></div>
+
+                    <div class="category-card-overlay position-relative d-flex flex-column justify-content-end p-4 h-100">
+                        <h4 class="fw-bold text-white mb-1">Watches</h4>
+                        <p class="text-white-50 small mb-1">Precision meets elegance</p>
+                        <span class="text-white-50 small mb-3">28 Products</span>
+                        <div class="shop-now-link text-white fw-semibold small d-inline-flex align-items-center gap-2">
+                            Shop Now
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<footer class="footer-section text-white mt-5 pt-5 pb-4 ">
+
+    <!-- 1. NEWSLETTER CONTAINER -->
+    <div class="container">
+
+        <div class="row align-items-center justify-content-between pb-4 g-4">
+            <div class="col-lg-6 text-start">
+                <h3 class="fw-bold text-white mb-2" style="font-size:1.5rem;">Join Our Newsletter</h3>
+                <p class="text-secondary mb-0">Get 15% off your first order and stay updated on new arrivals.</p>
+            </div>
+
+           <div class="col-lg-5 ms-auto" style="position:relative;">
+                <form class="d-flex gap-2" action="{% url 'subscribe_newsletter' %}" method="POST">
+                    {% csrf_token %}
+                    <input type="email" name="email" class="form-control footer-newsletter-input" placeholder="Enter your email:" required>
+                    <button type="submit" class="btn footer-newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FULL WIDTH HR LINE ================= -->
+    <hr class="border-secondary border-opacity-15 my-0 w-100">
+
+    <!-- 2. MAIN FOOTER LINKS CONTAINER -->
+    <div class="container">
+        <!--main footer link grid-->
+        <div class="row pt-5 pb-5 g-4 text-start">
+
+            <!-- brand about -->
+            <div class="col-lg-4 col-md-6">
+                <h5 class="fw-bold text-white mb-3">
+                    <span class="fw-bold fs-3 abc">
+                        <i class="bi bi-box-seam-fill"></i> ABC
+                    </span>
+                </h5>
+                <p class="text-secondary small">Discover curated collections of premium fashion,accessories,and lifestyle prosucts.</p>
+            </div>
+
+            <!-- links -->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-uppercase fw-semibold mb-3">Shop</h6>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                    <li><a href="{% url 'clothing' %}" class="text-secondary text-decoration-none">Clothing</a></li>
+                    <li><a href="{% url 'accessories' %}" class="text-secondary text-decoration-none">Accessories</a></li>
+                    <li><a href="{% url 'footwear' %}" class="text-secondary text-decoration-none">Footwear</a></li>
+                    <li><a href="{% url 'bags' %}" class="text-secondary text-decoration-none">Bags</a></li>
+                    <li><a href="{% url 'jewellery' %}" class="text-secondary text-decoration-none">Jewellery</a></li>
+                    <li><a href="{% url 'watches' %}" class="text-secondary text-decoration-none">Watches</a></li>
+                </ul>
+            </div>
+
+            <!-- help -->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-uppercase fw-semibold mb-3">Help</h6>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                    <li><a href="{% url 'contact' %}" class="text-secondary text-decoration-none">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- about-->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-uppercase fw-semibold mb-3">About Us</h6>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                    <li><a href="#" class="text-secondary text-decoration-none">Our Story</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+
+
+{% endblock %}

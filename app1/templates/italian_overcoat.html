@@ -1,0 +1,26 @@
+{% extends 'master.html' %}
+{% load static %}
+
+{% block title %}minimal_leather Page{% endblock %}
+
+{% block content %}
+<body style="background-color:#0d1322">
+<div class="w-100 py-3" style="background-color:black; border-bottom: 1px solid rgba(255,255,255,0.08);">
+<div class="container">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 align-items-center">
+            <li class="breadcrumb-item">
+                <a href="{% url 'index' %}" class="text-secondary text-decoration-none">Home</a>
+            </li>
+            <li class="breadcrumb-item active text-white fw-medium small" aria-current="page">
+                All Products
+            </li>
+        </ol>
+    </nav>
+</div>
+</div>
+
+
+{% endblock %}

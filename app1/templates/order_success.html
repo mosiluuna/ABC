@@ -1,0 +1,16 @@
+{% extends 'master.html' %}
+{% block title %}Order Confirmed | ABC{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="card shadow-sm border-0 p-5 mx-auto" style="max-width: 550px;">
+        <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+        <h2 class="fw-bold mt-3">Order Placed Successfully!</h2>
+        <p class="text-muted">Thank you, <strong>{{ order.full_name }}</strong>. Your Order ID is <strong>#{{ order.id }}</strong>.</p>
+        <p class="mb-4">Total Paid: <strong>₹{{ order.total_amount }}</strong> ({{ order.get_payment_method_display }})</p>
+        <a href="{% url 'shop' %}" class="btn text-white fw-bold px-4" style="background-color:#c026d3;">
+            Continue Shopping
+        </a>
+    </div>
+</div>
+{% endblock %}

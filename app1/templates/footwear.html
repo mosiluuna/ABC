@@ -1,0 +1,250 @@
+{% extends 'master.html' %}
+{% load static %}
+
+{% block title %}
+footwear page
+{% endblock %}
+
+{% block content %}
+<section class="footwear-hero-banner position-relative text-white d-flex align-items-center">
+    <div class="clothing-hero-overlay position-absolute w-100 h-100 top-0 start-0"></div>
+
+    <div class="container position-relative z-2 py-5">
+
+        <!-- Bread crumb !-->
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb mb-0 small">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'index' %}" class=" text-decoration-none">Home</a>
+                </li>
+
+                <li class="breadcrumb-item">
+                    <a href="{% url 'categories' %}" class=" text-decoration-none">Categories</a>
+                </li>
+
+                <li class="breadcrumb-item active text-white fw-medium" aria-current="page">Footwear</li>
+            </ol>
+        </nav>
+
+        <!--heading !-->
+        <h1 class="display-4 fw-bold tex-white mb-2 category-main-title">Footwear</h1>
+
+        <p class="text-secondary mb-1 fs-6">Step out in style</p>
+
+        <span class="text-secondary small">4 Products</span>
+    </div>
+</section>
+
+<section class="py-5"  style="background-color:#101828;">
+    <div class="container px-4 px-lg-5">
+
+
+            <div class="d-flex justify-content-end align-items-center mb-4 mt-4">
+                <div>
+                    <select class="form-select custom-sort-select shadow-none">
+                        <option selected>Sort by: Featured</option>
+                        <option value="1">Price: Low to High</option>
+                        <option value="2">Price: High to Low</option>
+                        <option value="3">Newest</option>
+                    </select>
+                </div>
+            </div>
+
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 text-start">
+
+                {% for product in products %}
+                <div class="col">
+                    <!-- Product Card -->
+                    <div class="card bg-transparent border-0 text-white h-100 ">
+
+                        <!-- Image Container with Hover Effect & Badges -->
+                        <div class="product-img-container rounded-4" style="height:400px;">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" class="product-img main-img" alt="{{ product.title }}">
+                                {% if product.hover_image %}
+                                    <img src="{{ product.hover_image.url }}" class="product-img hover-img" alt="{{ product.title }}">
+                                {% endif %}
+                                <div class="wishlist-btn" onclick="toggleColor(this)">
+                                    <i class="fa-regular fa-heart"></i>
+                                </div>
+                            {% else %}
+                                <div class="no-image-box">No Image</div>
+                            {% endif %}
+
+                            <!-- Hover 'Add to Cart' Button -->
+                            <button class="add-to-cart-btn btn btn-light rounded-pill fw-bold shadow-sm"
+                                    onclick="showToast()">
+                                <i class="fa-solid fa-bag-shopping me-2"></i>
+                                Add to Cart
+                            </button>
+
+                            <!-- Badges (Top Left) -->
+                            <div class="position-absolute top-0 start-0 m-3 d-flex flex-column gap-2" style="z-index: 10;">
+                                {% if product.old_price and product.discount_percentage %}
+                                    <span class="badge bg-danger rounded-pill px-3 py-2 fw-bold" style="font-size: 0.75rem;">
+                                    -{{ product.discount_percentage }}%</span>
+                                {% endif %}
+                                {% if product.is_bestseller %}
+                                    <span class="badge bg-warning text-dark rounded-pill px-3 py-2 fw-bold" style="font-size: 0.75rem;">Bestseller</span>
+                                {% endif %}
+                                {% if product.is_new %}
+                                    <span class="badge bg-success rounded-pill px-3 py-2 fw-bold" style="font-size: 0.75rem;">New</span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Product Details -->
+                        <div class="card-body px-0 pt-3">
+                            <div class="d-flex justify-content-between align-items-center text-secondary small mb-1">
+                                <span class="text-uppercase tracking-wider" style="font-size: 0.8rem; letter-spacing: 0.5px;">{{ product.category }}</span>
+                                <span class="text-warning fw-bold">★ <span class="text-white ms-1">{{ product.rating }}</span></span>
+                            </div>
+
+                            <h6 class="card-title my-1 fw-bold text-white text-truncate" style="font-size: 1rem;">{{ product.title }}</h6>
+
+                            <div class="mt-2 d-flex align-items-center">
+                                <span class="fw-bold fs-5">₹{{ product.price }}</span>
+                                {% if product.old_price %}
+                                    <span class="text-decoration-line-through text-secondary small ms-2">₹{{ product.old_price }}</span>
+                                {% endif %}
+                            </div>
+
+                            <!-- Color Dots -->
+                            <div class="mt-3 d-flex gap-2">
+                                <span class="rounded-circle" style="width: 14px; height: 14px; background-color: #d7ccc8; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;"></span>
+                                <span class="rounded-circle" style="width: 14px; height: 14px; background-color: #212529; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;"></span>
+                                <span class="rounded-circle" style="width: 14px; height: 14px; background-color: #3e2723; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;"></span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center text-secondary my-5">
+                    <p>No products available at the moment.</p>
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+</section>
+
+
+    <div id="toast">
+        <i class="fa-solid fa-check text-success me-3"></i><span>Product Added To Cart</span>
+    </div>
+
+
+<footer class="footer-section text-white pt-5 pb-4">
+
+    <!-- 1. NEWSLETTER CONTAINER -->
+    <div class="container">
+
+        <div class="row align-items-center justify-content-between pb-4 g-4">
+            <div class="col-lg-6 text-start">
+                <h3 class="fw-bold text-white mb-2" style="font-size:1.5rem;">Join Our Newsletter</h3>
+                <p class="text-secondary mb-0">Get 15% off your first order and stay updated on new arrivals.</p>
+            </div>
+
+            <div class="col-lg-5 ms-auto" style="position:relative;">
+                <form class="d-flex gap-2" action="{% url 'subscribe_newsletter' %}" method="POST">
+                    {% csrf_token %}
+                    <input type="email" name="email" class="form-control footer-newsletter-input" placeholder="Enter your email:" required>
+                    <button type="submit" class="btn footer-newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FULL WIDTH HR LINE ================= -->
+    <hr class="border-secondary border-opacity-15 my-0 w-100">
+
+    <!-- 2. MAIN FOOTER LINKS CONTAINER -->
+    <div class="container">
+        <!--main footer link grid-->
+        <div class="row pt-5 pb-5 g-4 text-start">
+
+            <!-- brand about -->
+            <div class="col-lg-4 col-md-6">
+                <h5 class="fw-bold text-white mb-3">
+                    <span class="fw-bold fs-3 abc">
+                        <i class="bi bi-box-seam-fill"></i> ABC
+                    </span>
+                </h5>
+                <p class="text-secondary small">Discover curated collections of premium fashion,accessories,and lifestyle prosucts.</p>
+            </div>
+
+            <!-- links -->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-uppercase fw-semibold mb-3">Shop</h6>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                    <li><a href="{% url 'clothing' %}" class="text-secondary text-decoration-none">Clothing</a></li>
+                    <li><a href="{% url 'accessories' %}" class="text-secondary text-decoration-none">Accessories</a></li>
+                    <li><a href="{% url 'footwear' %}" class="text-secondary text-decoration-none">Footwear</a></li>
+                    <li><a href="{% url 'bags' %}" class="text-secondary text-decoration-none">Bags</a></li>
+                    <li><a href="{% url 'jewellery' %}" class="text-secondary text-decoration-none">Jewellery</a></li>
+                    <li><a href="{% url 'watches' %}" class="text-secondary text-decoration-none">Watches</a></li>
+                </ul>
+            </div>
+
+            <!-- help -->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-uppercase fw-semibold mb-3">Help</h6>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                    <li><a href="#" class="text-secondary text-decoration-none">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- about-->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-uppercase fw-semibold mb-3">About Us</h6>
+                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                    <li><a href="#" class="text-secondary text-decoration-none">Our Story</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+
+
+
+<script>
+function showToast(){
+
+    const toast = document.getElementById("toast");
+
+    toast.classList.add("show");
+
+    setTimeout(function(){
+        toast.classList.remove("show");
+    },2000);
+
+}
+
+function toggleColor(element) {
+
+    let icon = element.querySelector("i");
+
+    icon.classList.toggle("fa-regular");
+    icon.classList.toggle("fa-solid");
+
+    if(icon.classList.contains ("fa-solid") ){
+        icon.style.color = 'red';
+    }
+    else{
+        icon.style.color = 'black';
+    }
+
+}
+</script>
+
+
+
+
+
+{% endblock %}
