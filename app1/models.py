@@ -1,7 +1,6 @@
-from itertools import product
+
 
 from django.utils import timezone
-from tkinter.constants import CASCADE
 
 from django.contrib.auth.models import User
 from django.db import models
