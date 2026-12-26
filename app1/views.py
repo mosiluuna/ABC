@@ -1,5 +1,4 @@
 import uuid
-import razorpay
 from django.conf import settings
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
 from django.contrib.auth.decorators import login_required
@@ -412,33 +411,6 @@ def payment_page(request, order_id):
 
     return render(request, 'payment.html', {'order': order})
 
-
-@csrf_exempt
-def payment_verify(request):
-    if request.method == 'POST':
-        payment_id = request.POST.get('razorpay_payment_id')
-        razorpay_order_id = request.POST.get('razorpay_order_id')
-        signature = request.POST.get('razorpay_signature')
-
-        order = get_object_or_404(Order, razorpay_order_id=razorpay_order_id)
-        client = razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
-
-        try:
-            client.utility.verify_payment_signature({
-                'razorpay_order_id': razorpay_order_id,
-                'razorpay_payment_id': payment_id,
-                'razorpay_signature': signature,
-            })
-            order.payment_status = 'paid'
-            order.transaction_id = payment_id
-            order.status = 'Confirmed'
-            order.save()
-            return redirect('confirm_order', order_id=order.id)
-        except razorpay.errors.SignatureVerificationError:
-            messages.error(request, "Payment verification failed! Please try again.")
-            return redirect('payment_page', order_id=order.id)
-
-    return redirect('my_orders')
 
 
 @login_required(login_url='login')
